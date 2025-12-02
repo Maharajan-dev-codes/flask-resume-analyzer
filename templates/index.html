@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center min-vh-80">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Analyze Your Resume with AI-Powered Insights</h1>
+        <p class="lead mb-4">CVuE-Resume Critiquer helps you optimize your resume for Applicant Tracking Systems (ATS) and stand out to recruiters.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-4 me-md-2">Get Started</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg px-4">Login</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <img src="{{ url_for('static', filename='img/resume-icon.png') }}" alt="Resume Critique" class="img-fluid" style="max-height: 300px;">
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Skill Gap Analysis</h5>
+                <p class="card-text">Compare your resume against job descriptions to identify missing skills.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-pie fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Resume Scoring</h5>
+                <p class="card-text">Get a comprehensive score evaluating your resume's content and structure.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">ATS Simulation</h5>
+                <p class="card-text">Test how well your resume performs with Applicant Tracking Systems.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

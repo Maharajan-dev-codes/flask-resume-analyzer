@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Upload Resume for Analysis</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('analysis.upload') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="resume" class="form-label">Resume File (PDF or DOCX)</label>
+                        <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+                        <div class="form-text">We support PDF and DOCX file formats.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="job_description" class="form-label">Job Description (Optional)</label>
+                        <textarea class="form-control" id="job_description" name="job_description" rows="5" placeholder="Paste the job description here to compare against your resume..."></textarea>
+                        <div class="form-text">Adding a job description enables skill gap analysis.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Analyze Resume</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>What We Analyze</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <strong>Skill Gap Analysis:</strong> Compare your skills against job requirements
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <strong>Resume Completeness:</strong> Check for essential sections (Education, Experience, Skills, etc.)
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <strong>Formatting Analysis:</strong> Identify formatting inconsistencies and issues
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <strong>ATS Compatibility:</strong> Test how well your resume performs with Applicant Tracking Systems
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    border-bottom: 1px solid #e3e6f0;
+    background-color: #f8f9fc;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+.alert {
+    border: none;
+    border-radius: 10px;
+}
+
+.btn {
+    border-radius: 8px;
+}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Detailed Analysis Report: {{ resume.original_filename }}</h2>
+            <a href="{{ url_for('analysis.results', resume_id=resume.id) }}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left me-1"></i> Back to Summary
+            </a>
+        </div>
+        
+        <!-- Skill Gap Analysis -->
+        {% if resume.job_description %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>Skill Gap Analysis</h4>
+            </div>
+            <div class="card-body">
+                {% if skill_gap_analysis.missing_skills %}
+                <div class="alert alert-warning">
+                    <h5>Skills to Improve</h5>
+                    <p>The following skills are mentioned in the job description but not found in your resume:</p>
+                    <ul>
+                        {% for skill in skill_gap_analysis.missing_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                {% if skill_gap_analysis.matching_skills %}
+                <div class="alert alert-success">
+                    <h5>Matching Skills</h5>
+                    <p>Your resume includes these skills mentioned in the job description:</p>
+                    <ul>
+                        {% for skill in skill_gap_analysis.matching_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <div class="progress mb-3" style="height: 30px;">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ skill_gap_analysis.match_percentage }}%;" 
+                         aria-valuenow="{{ skill_gap_analysis.match_percentage }}" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
+                        {{ skill_gap_analysis.match_percentage }}% Match
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Improvement Suggestions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>Improvement Suggestions</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for suggestion in improvement_suggestions %}
+                    <li class="list-group-item">
+                        <i class="fas fa-lightbulb text-warning me-2"></i> {{ suggestion }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Formatting Issues -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>Formatting Analysis</h4>
+            </div>
+            <div class="card-body">
+                {% if formatting_issues %}
+                <div class="alert alert-warning">
+                    <h5>Formatting Issues Detected</h5>
+                    <ul>
+                        {% for issue in formatting_issues %}
+                        <li>{{ issue }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <div class="alert alert-success">
+                    <h5>No significant formatting issues detected</h5>
+                    <p>Your resume appears to have consistent formatting.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- ATS Issues -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>ATS Compatibility</h4>
+            </div>
+            <div class="card-body">
+                {% if ats_issues %}
+                <div class="alert alert-warning">
+                    <h5>ATS Compatibility Issues</h5>
+                    <ul>
+                        {% for issue in ats_issues %}
+                        <li>{{ issue }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <div class="alert alert-success">
+                    <h5>Good ATS Compatibility</h5>
+                    <p>Your resume should parse well with most Applicant Tracking Systems.</p>
+                </div>
+                {% endif %}
+                
+                <div class="mt-3">
+                    <h6>Tips for Better ATS Compatibility:</h6>
+                    <ul>
+                        <li>Use standard section headings (e.g., "Work Experience", "Education")</li>
+                        <li>Avoid tables, columns, and graphics that can confuse ATS systems</li>
+                        <li>Use common fonts (Arial, Calibri, Times New Roman)</li>
+                        <li>Include relevant keywords from the job description</li>
+                        <li>Save your resume as a PDF or Word document</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
