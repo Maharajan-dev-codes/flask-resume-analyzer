@@ -1,10 +1,14 @@
+# routes/auth.py
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, current_user, login_required
 from models.user import User
-from app import db
+from extensions import db  # ✅ Changed from 'app import db'
 
 auth_bp = Blueprint('auth', __name__)
 
+# ... rest of your code remains the same ...
+
+# ... rest of your code remains the same ...
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:

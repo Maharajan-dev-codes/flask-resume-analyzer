@@ -1,13 +1,7 @@
+# app.py
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager
 from config import Config
-import os
-
-# Initialize extensions
-db = SQLAlchemy()
-login_manager = LoginManager()
-login_manager.login_view = 'auth.login'
+from extensions import db, login_manager  # ✅ Changed import
 
 def create_app(config_class=Config):
     app = Flask(__name__)
@@ -17,7 +11,7 @@ def create_app(config_class=Config):
     db.init_app(app)
     login_manager.init_app(app)
     
-    # Register blueprints
+    # Import and register blueprints - do this AFTER db initialization
     from routes.auth import auth_bp
     from routes.main import main_bp
     from routes.analysis import analysis_bp
@@ -26,10 +20,9 @@ def create_app(config_class=Config):
     app.register_blueprint(main_bp)
     app.register_blueprint(analysis_bp)
     
-    # Import User model here to avoid circular imports
+    # User loader function for Flask-Login
     from models.user import User
     
-    # User loader function for Flask-Login
     @login_manager.user_loader
     def load_user(user_id):
         return User.query.get(int(user_id))
@@ -43,6 +36,5 @@ def create_app(config_class=Config):
 # Create the app instance
 app = create_app()
 
-# Only create tables when running directly, not when importing
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)

@@ -4,7 +4,7 @@ from werkzeug.utils import secure_filename
 import os
 from datetime import datetime
 from models.resume import Resume
-from app import db
+from extensions import db
 from utils.file_processing import allowed_file, process_resume_file
 from utils.analysis import analyze_resume_content
 from utils.formatting_check import check_formatting_issues
